@@ -64,7 +64,7 @@ class IntegrationController extends Controller
             'settings'  => [
                 'api_key'           => $apiKey,
                 'webhook_verified'  => false,
-                'webhook_signature' => substr(md5(wp_generate_uuid4() . $accountInfo['account_name']), 0, 10)
+                'webhook_signature' => wp_generate_password(32, false, false)
             ]
         ];
 

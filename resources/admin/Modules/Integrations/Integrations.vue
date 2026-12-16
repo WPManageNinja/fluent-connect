@@ -54,6 +54,7 @@
 </template>
 
 <script type="text/babel">
+import {toId} from '../../Bits/RestUrlGuard';
 import Pagination from "../../Pieces/Pagination";
 import { View } from '@element-plus/icons-vue';
 export default {
@@ -91,7 +92,7 @@ export default {
                 });
         },
         deleteIntegration(id) {
-            this.$del('integrations/' + id)
+            this.$del('integrations/' + toId(id))
                 .then(response => {
                     this.$notify.success(response.message);
                     this.fetch()

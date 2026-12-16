@@ -31,7 +31,6 @@ class Api
                 'Authorization' => 'Bearer '.$this->apiKey
             ],
             'cookies' => [],
-            'sslverify' => false,
             'body' => $data
         ]);
 

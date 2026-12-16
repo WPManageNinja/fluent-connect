@@ -81,6 +81,7 @@
 </template>
 
 <script type="text/babel">
+import {toId} from '../../Bits/RestUrlGuard';
 import Pagination from "@/admin/Pieces/Pagination";
 
 export default {
@@ -146,7 +147,7 @@ export default {
                 });
         },
         deleteConnector(id) {
-            this.$del('feeds/' + id)
+            this.$del('feeds/' + toId(id))
                 .then(response => {
                     this.$notify.success(response.message);
                     this.fetch();

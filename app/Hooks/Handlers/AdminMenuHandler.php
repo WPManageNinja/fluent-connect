@@ -130,6 +130,8 @@ class AdminMenuHandler
             'base_url'  => esc_url_raw(rest_url()),
             'url'       => rest_url($ns . '/' . $ver),
             'nonce'     => wp_create_nonce('wp_rest'),
+            // The admin REST helper refuses URLs that PHP would split on these
+            'query_separators' => (string) ini_get('arg_separator.input'),
             'namespace' => $ns,
             'version'   => $ver
         ];
