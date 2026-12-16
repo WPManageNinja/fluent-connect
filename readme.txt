@@ -2,9 +2,9 @@
 Contributors: techjewel,wpmanageninja
 Tags: ThriveCart, FluentCRM, connector
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 0.4
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,14 @@ Yes, You need both to make this plugin work.
 
 
 == Changelog ==
+
+= 0.4.1 (Date: December 16, 2026) =
+* Security hardening for the admin app and the webhook handler
+* Improved: TLS certificate checks on ThriveCart API requests
+* Fixed: Admin styles did not load in some builds
+* Fixed: Refund and subscription cancel triggers did not match the ThriveCart account
+* Fixed: Fatal error from a global function name conflict with other plugins
+* Removed debug logging on user profile updates
 
 = 0.4 (Date: May 15, 2025) =
 * Compatibility with FluentCRM Latest Version

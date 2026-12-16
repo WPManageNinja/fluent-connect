@@ -44,6 +44,7 @@
 </template>
 
 <script type="text/babel">
+import {toId} from '../../Bits/RestUrlGuard';
 export default {
     name: 'ViewIntegration',
     props: ['id'],
@@ -60,7 +61,7 @@ export default {
         fetchIntegration() {
             this.fetching = true;
             this.fetch_counter += 1;
-            this.$get('integrations/' + this.id)
+            this.$get('integrations/' + toId(this.id))
                 .then(response => {
                     this.integration = response.integration;
                     this.html_info = response.html_info;
@@ -75,7 +76,7 @@ export default {
         },
         publish() {
             this.fetching = true;
-            this.$put('integrations/' + this.id, {
+            this.$put('integrations/' + toId(this.id), {
                 status: 'published'
             })
                 .then(response => {

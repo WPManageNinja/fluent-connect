@@ -58,6 +58,7 @@
 </template>
 
 <script type="text/babel">
+import {toId} from '../../Bits/RestUrlGuard';
 import TriggerMappers from './_TriggerMappers';
 import ActionMappers from './_ActionMappers';
 
@@ -81,7 +82,7 @@ export default {
     methods: {
         fetch() {
             this.loading = true;
-            this.$get('feeds/' + this.feed_id, {
+            this.$get('feeds/' + toId(this.feed_id), {
                 with: ['all_actions', 'all_triggers', 'integrations']
             })
                 .then(response => {
@@ -99,7 +100,7 @@ export default {
         },
         updateFeed() {
             this.saving = true;
-            this.$put('feeds/' + this.feed_id, {
+            this.$put('feeds/' + toId(this.feed_id), {
                 feed: JSON.stringify(this.feed)
             })
                 .then(response => {

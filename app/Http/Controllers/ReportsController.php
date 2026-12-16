@@ -35,6 +35,15 @@ class ReportsController extends Controller
 
     public function installFluentCRM(Request $request)
     {
+        // The route policy checks manage_options only. Installing and activating
+        // a plugin needs the core capabilities, which also honour
+        // DISALLOW_FILE_MODS and multisite rules.
+        if (!current_user_can('install_plugins') || !current_user_can('activate_plugins')) {
+            return $this->sendError([
+                'message' => 'You do not have permission to install plugins. Please install FluentCRM manually.'
+            ], 403);
+        }
+
         if (defined('FLUENTCRM_PLUGIN_VERSION')) {
             return [
                 'message' => 'FluentCRM already exist. No need to install again'

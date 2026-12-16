@@ -34,7 +34,7 @@ export default [
         }
     },
     {
-        path: '/integrations/:id/view',
+        path: '/integrations/:id(\\d+)/view',
         name: 'view_integration',
         component: ViewIntegration,
         meta: {
@@ -52,7 +52,7 @@ export default [
         props: true
     },
     {
-        path: '/connectors/:feed_id/edit',
+        path: '/connectors/:feed_id(\\d+)/edit',
         name: 'edit_connector',
         component: EditConnector,
         meta: {

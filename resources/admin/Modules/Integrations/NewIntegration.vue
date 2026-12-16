@@ -35,7 +35,8 @@ export default {
             integration_providers: {},
             loading: false,
             fetching: false,
-            integration_key: this.$route.query.integration_key,
+            // Comes from the page URL: accept only a provider slug
+            integration_key: /^[A-Za-z0-9_-]+$/.test(String(this.$route.query.integration_key || '')) ? String(this.$route.query.integration_key) : '',
             integration_info: {},
             settings: {},
             settings_fields: {},

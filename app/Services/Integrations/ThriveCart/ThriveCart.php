@@ -50,18 +50,19 @@ class ThriveCart
         $hookId = absint($request->get('hook_id'));
         $integration = Integration::where('provider', $this->slug)->find($hookId);
 
-        if (!$integration) {
-            wp_send_json([
-                'message' => 'No Integration found'
-            ], 404);
-        }
-
         $sign = $request->get('sign');
+        $expectedSign = $integration ? Arr::get($integration->settings, 'webhook_signature') : '';
 
-        if ($sign != Arr::get($integration->settings, 'webhook_signature')) {
+        // Strict, constant-time compare. A loose != lets "0" match a stored
+        // signature like "0e12345678". Same answer for unknown hook and bad sign.
+        if (
+            !$integration
+            || !is_string($sign) || !is_string($expectedSign) || $expectedSign === ''
+            || !hash_equals($expectedSign, $sign)
+        ) {
             wp_send_json([
-                'message' => 'Signature mismatch'
-            ], 404);
+                'message' => 'Invalid webhook request'
+            ], 403);
         }
 
         if ($request->method() === 'HEAD') {
